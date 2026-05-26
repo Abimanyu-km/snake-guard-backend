@@ -1,0 +1,6 @@
+@snakeGuardBackend_HostAddress = http://localhost:5194
+
+GET {{snakeGuardBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
