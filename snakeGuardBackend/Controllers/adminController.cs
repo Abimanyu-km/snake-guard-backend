@@ -335,5 +335,46 @@ namespace snakeGuardBackend.Controllers
                 });
             }
         }
+
+
+        [HttpDelete("deleteHospital")]
+        public async Task<IActionResult> DeleteHospital(int hospitalid)
+        {
+            try
+            {
+                // Find hospital by id
+                var hospital = await _context.tbl_hospital_dtl
+                    .FirstOrDefaultAsync(x => x.hid == hospitalid);
+
+                // Hospital not found
+                if (hospital == null)
+                {
+                    return Ok(new
+                    {
+                        success = false,
+                        message = "Hospital not found"
+                    });
+                }
+
+                // Remove hospital
+                _context.tbl_hospital_dtl.Remove(hospital);
+
+                await _context.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Hospital deleted successfully"
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+        }
     }
 }
